@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#FAF6F0">
+    <title>Вероника — Осенняя эстетика и очарование</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем шрифты Google Fonts: Cormorant Garamond и Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        autumn: {
+                            cream: '#FAF6F0',
+                            sand: '#EFE4D4',
+                            terracotta: '#C85A32',
+                            crimson: '#9E2A2B',
+                            amber: '#D9822B',
+                            gold: '#E5A93B',
+                            charcoal: '#12100E',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ping-slow': 'ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            min-height: 100dvh;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* 1. Кинематографичный прелоадер */
+        #cinematic-preloader {
+            min-height: 100dvh;
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.9s ease;
+        }
+        #cinematic-preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        @keyframes preloaderLine {
+            0% { transform: scaleX(0); opacity: 0.3; }
+            60% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(1); opacity: 0.8; }
+        }
+        .preloader-line {
+            transform-origin: center;
+            animation: preloaderLine 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Стеклянный морфизм (Glassmorphism) */
+        .glass-card {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .light .glass-card {
+            background: rgba(255, 252, 247, 0.78);
+            border: 1px solid rgba(200, 90, 50, 0.22);
+            box-shadow: 0 12px 36px -10px rgba(139, 69, 19, 0.1);
+        }
+
+        .light .glass-card:hover {
+            background: rgba(255, 252, 247, 0.94);
+            border-color: rgba(200, 90, 50, 0.45);
+            box-shadow: 0 22px 45px -12px rgba(200, 90, 50, 0.16);
+        }
+
+        .dark .glass-card {
+            background: rgba(28, 24, 21, 0.74);
+            border: 1px solid rgba(229, 169, 59, 0.22);
+            box-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        .dark .glass-card:hover {
+            background: rgba(36, 30, 26, 0.9);
+            border-color: rgba(229, 169, 59, 0.48);
+            box-shadow: 0 22px 50px -12px rgba(217, 130, 43, 0.22);
+        }
+
+        /* Мягкое свечение заголовка */
+        .title-glow {
+            text-shadow: 0 4px 28px rgba(217, 130, 43, 0.25);
+        }
+        .dark .title-glow {
+            text-shadow: 0 4px 36px rgba(229, 169, 59, 0.35);
+        }
+
+        /* Визуализатор волн эмбиент-плеера */
+        @keyframes waveBar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .music-playing .wave-bar-1 { animation: waveBar 0.9s ease-in-out infinite; }
+        .music-playing .wave-bar-2 { animation: waveBar 0.65s ease-in-out infinite 0.2s; }
+        .music-playing .wave-bar-3 { animation: waveBar 1.05s ease-in-out infinite 0.35s; }
+        .music-playing .wave-bar-4 { animation: waveBar 0.75s ease-in-out infinite 0.15s; }
+
+        /* Плавное появление элементов при скролле (IntersectionObserver) */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Анимация смены комплимента */
+        @keyframes slideFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .compliment-animate {
+            animation: slideFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Анимация появления элемента в букете */
+        @keyframes bouquetStemReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.45) translateY(18px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.06) translateY(-3px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .bouquet-item-enter {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: bouquetStemReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes bouquetGlowPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(229, 169, 59, 0.25)); }
+            50% { filter: drop-shadow(0 0 22px rgba(229, 169, 59, 0.6)); }
+        }
+
+        .bouquet-complete-aura {
+            animation: bouquetGlowPulse 2.8s ease-in-out infinite;
+        }
+
+        /* Всплывающие вверх реакции и мини-комплименты при ловле */
+        @keyframes floatUpEmoji {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.85);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-110px) scale(1.1);
+            }
+        }
+
+        .floating-reaction {
+            position: fixed;
+            pointer-events: none;
+            animation: floatUpEmoji 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 60;
+        }
+
+        /* Курсор эффекта печатной машинки */
+        .typing-cursor::after {
+            content: '|';
+            animation: blinkCursor 0.8s infinite;
+            color: #C85A32;
+            margin-left: 2px;
+        }
+        @keyframes blinkCursor {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="light bg-autumn-cream text-stone-800 dark:bg-autumn-charcoal dark:text-stone-100 font-sans antialiased selection:bg-autumn-terracotta selection:text-white relative">
+
+    <!-- Библиотека кастомных векторных SVG-иконок (без эмодзи) -->
+    <svg aria-hidden="true" class="hidden">
+        <defs>
+            <!-- Кленовый лист -->
+            <g id="icon-maple" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21v-5"/>
+                <path d="M12 16l-4.5 1.2 1-3.4-4.5-2.6 2.2-1.8L4 6.5l4.2 1L7.5 3.5l4.5 4.2 4.5-4.2-.7 4 4.2-1-2.2 2.5 2.2 1.8-4.5 2.6 1 3.4L12 16z" fill="currentColor" fill-opacity="0.16"/>
+            </g>
+            <!-- Осенний лист -->
+            <g id="icon-leaf" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 4C11 4 5 9.5 5 17c0 1.4.3 2.7.8 3.8C13.5 20.5 19 14.5 19 4z" fill="currentColor" fill-opacity="0.16"/>
+                <path d="M5 19L15.5 8.5"/>
+                <path d="M10.5 13.5V9.5"/>
+                <path d="M10.5 13.5h4"/>
+            </g>
+            <!-- Искра / звезда -->
+            <g id="icon-sparkle" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5l2.2 6.8L21 11.5l-6.8 2.2L12 20.5l-2.2-6.8L3 11.5l6.8-2.2L12 2.5z" fill="currentColor" fill-opacity="0.18"/>
+                <path d="M19 4v3M20.5 5.5h-3"/>
+            </g>
+            <!-- Конверт -->
+            <g id="icon-mail" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" fill-opacity="0.12"/>
+                <path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>
+            </g>
+            <!-- Сердце -->
+            <g id="icon-heart" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.2s-7.5-4.7-7.5-10.7A4.2 4.2 0 0 1 12 6.8a4.2 4.2 0 0 1 7.5 2.7c0 6-7.5 10.7-7.5 10.7z" fill="currentColor" fill-opacity="0.22"/>
+            </g>
+            <!-- Солнце -->
+            <g id="icon-sun" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.2"/>
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>
+            </g>
+            <!-- Полумесяц -->
+            <g id="icon-moon" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor" fill-opacity="0.18"/>
+            </g>
+            <!-- Нота -->
+            <g id="icon-music" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 17.5V5.5l10-2v12"/>
+                <circle cx="6.5" cy="17.5" r="2.5" fill="currentColor" fill-opacity="0.2"/>
+                <circle cx="16.5" cy="15.5" r="2.5" fill="currentColor" fill-opacity="0.2"/>
+            </g>
+            <!-- Пауза -->
+            <g id="icon-pause" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 5.5v13M15.5 5.5v13"/>
+            </g>
+            <!-- Копировать -->
+            <g id="icon-copy" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="8" width="11" height="12" rx="2" fill="currentColor" fill-opacity="0.12"/>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+            </g>
+            <!-- Букет / цветок -->
+            <g id="icon-bouquet" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21v-6"/>
+                <path d="M12 15l-5-5.5a3.8 3.8 0 0 1 5-5.5 3.8 3.8 0 0 1 5 5.5L12 15z" fill="currentColor" fill-opacity="0.18"/>
+                <path d="M7.5 15.5c-2.5-.5-4-2.5-3.5-5 2.5.5 4 2 3.5 5z"/>
+                <path d="M16.5 15.5c2.5-.5 4-2.5 3.5-5-2.5.5-4 2-3.5 5z"/>
+            </g>
+            <!-- Обновить / собрать заново -->
+            <g id="icon-refresh" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                <path d="M4 4v4h4"/>
+                <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                <path d="M20 20v-4h-4"/>
+            </g>
+            <!-- Галочка -->
+            <g id="icon-check" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- 1. КИНЕМАТОГРАФИЧНЫЙ ПРЕЛОАДЕР -->
+    <div id="cinematic-preloader" class="fixed inset-0 z-50 bg-autumn-cream dark:bg-autumn-charcoal flex flex-col items-center justify-center px-6 text-center">
+        <div class="space-y-4 max-w-md">
+            <div class="w-10 h-10 mx-auto rounded-full bg-autumn-terracotta/12 dark:bg-autumn-gold/15 text-autumn-terracotta dark:text-autumn-gold flex items-center justify-center">
+                <svg class="w-5 h-5"><use href="#icon-maple"></use></svg>
+            </div>
+            <p class="text-xs uppercase tracking-[0.35em] text-autumn-terracotta dark:text-autumn-gold font-medium">
+                Осенняя история
+            </p>
+            <h2 class="font-serif italic text-5xl sm:text-6xl font-semibold text-stone-900 dark:text-amber-50 tracking-wide">
+                Вероника
+            </h2>
+            <div class="w-40 h-[1.5px] mx-auto bg-gradient-to-r from-transparent via-autumn-terracotta to-transparent dark:via-autumn-gold preloader-line"></div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 font-light pt-1">
+                Создаём тёплую атмосферу...
+            </p>
+        </div>
+    </div>
+
+    <!-- 4. ИНТЕРАКТИВНЫЙ HTML5 CANVAS ДЛЯ ОСЕННЕГО ЛИСТОПАДА (ПОЙМАЙ ЛИСТ!) -->
+    <canvas id="leaf-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Декоративные фоновые градиентные ореолы (под тон осенней листвы на фото) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-autumn-amber/20 dark:bg-autumn-crimson/20 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-autumn-terracotta/15 dark:bg-autumn-amber/15 blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-autumn-gold/20 dark:bg-autumn-gold/10 blur-3xl"></div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast-notification" class="fixed bottom-6 right-4 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw]">
+        <div class="glass-card px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl">
+            <span id="toast-icon" class="w-8 h-8 rounded-full bg-autumn-terracotta/15 dark:bg-autumn-gold/15 text-autumn-terracotta dark:text-autumn-gold flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4"><use href="#icon-maple"></use></svg>
+            </span>
+            <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-autumn-cream/80 dark:bg-autumn-charcoal/85 border-b border-stone-200/60 dark:border-stone-800/80 transition-colors duration-500 pt-[env(safe-area-inset-top)]">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[4.5rem] sm:h-20 py-2.5 flex items-center justify-between gap-2">
+            <!-- Имя / Логотип -->
+            <a href="#" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-stone-900 dark:text-amber-50 flex items-center gap-1.5 sm:gap-2 group shrink-0">
+                <svg class="w-5 h-5 text-autumn-terracotta dark:text-autumn-gold transition-transform duration-300 group-hover:rotate-12"><use href="#icon-sparkle"></use></svg>
+                <span>Вероника</span>
+            </a>
+
+            <!-- Навигация (десктоп) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600 dark:text-stone-300">
+                <a href="#vibe" class="hover:text-autumn-terracotta dark:hover:text-autumn-gold transition-colors">Её вайб</a>
+                <a href="#bouquet-game" class="hover:text-autumn-terracotta dark:hover:text-autumn-gold transition-colors">Букет</a>
+                <a href="#compliments" class="hover:text-autumn-terracotta dark:hover:text-autumn-gold transition-colors">Комплименты</a>
+                <a href="#note" class="hover:text-autumn-terracotta dark:hover:text-autumn-gold transition-colors">Послание</a>
+            </nav>
+
+            <!-- Панель управления: Счётчик листьев, Эмбиент-плеер, Тема -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Счётчик пойманных листьев -->
+                <a href="#bouquet-game" title="Пойманные листья идут в осенний букет!" class="glass-card min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 select-none">
+                    <svg class="w-4 h-4 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-maple"></use></svg>
+                    <span id="caught-leaves-count" class="font-semibold text-autumn-terracotta dark:text-autumn-gold">0</span>
+                </a>
+
+                <!-- 3. Генеративный эмбиент-плеер осенней музыки -->
+                <button id="ambient-toggle" aria-label="Включить или выключить осеннюю мелодию" title="Осенняя неоклассическая мелодия" class="glass-card min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all">
+                    <span id="ambient-icon" class="flex items-center text-autumn-terracotta dark:text-autumn-gold">
+                        <svg class="w-4 h-4"><use href="#icon-music"></use></svg>
+                    </span>
+                    <span class="hidden sm:inline" id="ambient-label">Мелодия</span>
+                    <!-- Визуализатор волн -->
+                    <span id="wave-visualizer" class="flex items-end gap-[2px] h-4 w-3.5 justify-center">
+                        <span class="wave-bar-1 w-[2px] h-1.5 bg-autumn-terracotta dark:bg-autumn-gold rounded-full"></span>
+                        <span class="wave-bar-2 w-[2px] h-2.5 bg-autumn-terracotta dark:bg-autumn-gold rounded-full"></span>
+                        <span class="wave-bar-3 w-[2px] h-1.5 bg-autumn-terracotta dark:bg-autumn-gold rounded-full"></span>
+                        <span class="wave-bar-4 w-[2px] h-2 bg-autumn-terracotta dark:bg-autumn-gold rounded-full"></span>
+                    </span>
+                </button>
+
+                <!-- Переключатель темы: Дневной свет / Вечерний город -->
+                <button id="theme-toggle" aria-label="Сменить палитру страницы" class="glass-card min-h-[40px] px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 cursor-pointer hover:scale-105 active:scale-95 transition-all">
+                    <span id="theme-icon" class="flex items-center text-autumn-amber dark:text-autumn-gold">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]"><use href="#icon-sun"></use></svg>
+                    </span>
+                    <span id="theme-label" class="hidden md:inline">Дневной свет</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="relative z-10">
+        
+        <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO SECTION) -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Левая текстовая колонка -->
+                <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase bg-autumn-terracotta/10 text-autumn-terracotta dark:bg-autumn-gold/15 dark:text-autumn-gold border border-autumn-terracotta/25 dark:border-autumn-gold/25">
+                        <svg class="w-3.5 h-3.5"><use href="#icon-leaf"></use></svg>
+                        <span>Осенняя гармония</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-semibold tracking-tight leading-none text-stone-900 dark:text-stone-50 title-glow">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-stone-900 via-autumn-terracotta to-autumn-amber dark:from-amber-50 dark:via-autumn-gold dark:to-autumn-terracotta">
+                            Вероника
+                        </span>
+                    </h1>
+
+                    <p class="font-serif italic text-2xl sm:text-3xl text-autumn-terracotta dark:text-autumn-gold/90">
+                        Осеннее очарование и безупречный стиль в каждом мгновении
+                    </p>
+
+                    <p class="text-sm sm:text-lg text-stone-600 dark:text-stone-300 font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Когда багряные листья укрывают парковые аллеи, а строгий чёрный силуэт становится главным акцентом среди золота октября — рождается особая магия, от которой невозможно отвести взгляд.
+                    </p>
+
+                    <!-- Подсказка про интерактивные листья -->
+                    <p class="text-xs text-stone-500 dark:text-stone-400 flex items-center justify-center lg:justify-start gap-1.5">
+                        <svg class="w-4 h-4 text-autumn-amber dark:text-autumn-gold shrink-0"><use href="#icon-sparkle"></use></svg>
+                        <span>Совет: нажимай на точки на фото, лови падающие листья и собери осенний букет!</span>
+                    </p>
+
+                    <!-- Кнопки действий -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+                        <button onclick="triggerLeafShower()" class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full bg-gradient-to-r from-autumn-terracotta via-autumn-crimson to-autumn-amber text-white font-medium text-sm shadow-lg shadow-autumn-terracotta/25 hover:opacity-95 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span>Запустить листопад</span>
+                            <svg class="w-4 h-4"><use href="#icon-maple"></use></svg>
+                        </button>
+                        <a href="#bouquet-game" class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-full glass-card font-medium text-sm text-stone-800 dark:text-stone-200 flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                            <span>Собрать букет</span>
+                            <svg class="w-4 h-4 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-bouquet"></use></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка с портретом Вероники (veronika.jpg) и интерактивными точками -->
+                <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center">
+                    <div id="portrait-wrapper" class="relative w-full max-w-sm sm:max-w-md group">
+                        <!-- Тёплая фоновая подсветка в цветах осенней листвы и янтаря -->
+                        <div class="absolute -inset-4 sm:-inset-6 rounded-[2.5rem] bg-gradient-to-tr from-autumn-crimson/35 via-autumn-terracotta/30 to-autumn-gold/40 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                        
+                        <!-- Стеклянная портретная рамка с 3D-наклоном -->
+                        <div id="portrait-card" class="relative rounded-[2.2rem] p-3 sm:p-4 glass-card transition-transform duration-300 ease-out will-change-transform">
+                            <div class="relative overflow-hidden rounded-[1.65rem] aspect-[4/5] bg-stone-200 dark:bg-stone-900 shadow-inner">
+                                <!-- Фотография Вероники (сохранён путь src="veronika.jpg") -->
+                                <img 
+                                    id="veronika-photo"
+                                    src="veronika.jpg" 
+                                    alt="Вероника на осенней аллее" 
+                                    class="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                                    onerror="handleImageFallback(this)"
+                                >
+                                
+                                <!-- Мягкий градиент снизу для акцента -->
+                                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none"></div>
+
+                                <!-- ИНТЕРАКТИВНЫЕ ПУЛЬСИРУЮЩИЕ ТОЧКИ-МАРКЕРЫ ПОВЕРХ ФОТО -->
+                                <div class="hotspot-container absolute top-[26%] left-[44%] z-20">
+                                    <button type="button" onclick="toggleHotspot(1, event)" aria-label="Заметка о взгляде" class="relative w-9 h-9 flex items-center justify-center cursor-pointer focus:outline-none">
+                                        <span class="animate-ping-slow absolute inline-flex h-7 w-7 rounded-full bg-autumn-gold opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-white border-2 border-autumn-terracotta shadow-md"></span>
+                                    </button>
+                                    <div id="hotspot-card-1" class="hotspot-popover hidden absolute left-1/2 -translate-x-1/2 top-10 w-52 sm:w-60 p-3 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-amber-300/30 text-white text-left shadow-2xl z-30">
+                                        <p class="font-serif italic text-base text-amber-300 leading-tight mb-1">Загадочный взгляд</p>
+                                        <p class="text-[11px] sm:text-xs text-stone-200 font-light leading-relaxed">Мягкая полуулыбка и спокойная уверенность, которая притягивает с первой секунды.</p>
+                                    </div>
+                                </div>
+
+                                <div class="hotspot-container absolute top-[52%] left-[53%] z-20">
+                                    <button type="button" onclick="toggleHotspot(2, event)" aria-label="Заметка об образе" class="relative w-9 h-9 flex items-center justify-center cursor-pointer focus:outline-none">
+                                        <span class="animate-ping-slow absolute inline-flex h-7 w-7 rounded-full bg-autumn-gold opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-white border-2 border-autumn-terracotta shadow-md"></span>
+                                    </button>
+                                    <div id="hotspot-card-2" class="hotspot-popover hidden absolute right-0 sm:left-1/2 sm:-translate-x-1/2 top-10 w-52 sm:w-60 p-3 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-amber-300/30 text-white text-left shadow-2xl z-30">
+                                        <p class="font-serif italic text-base text-amber-300 leading-tight mb-1">Лаконичный total-black</p>
+                                        <p class="text-[11px] sm:text-xs text-stone-200 font-light leading-relaxed">Безупречный крой и утончённый силуэт создают идеальный контраст с тёплым золотом октября.</p>
+                                    </div>
+                                </div>
+
+                                <div class="hotspot-container absolute top-[45%] left-[20%] z-20">
+                                    <button type="button" onclick="toggleHotspot(3, event)" aria-label="Заметка об атмосфере" class="relative w-9 h-9 flex items-center justify-center cursor-pointer focus:outline-none">
+                                        <span class="animate-ping-slow absolute inline-flex h-7 w-7 rounded-full bg-autumn-gold opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-white border-2 border-autumn-terracotta shadow-md"></span>
+                                    </button>
+                                    <div id="hotspot-card-3" class="hotspot-popover hidden absolute left-0 top-10 w-52 sm:w-60 p-3 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-amber-300/30 text-white text-left shadow-2xl z-30">
+                                        <p class="font-serif italic text-base text-amber-300 leading-tight mb-1">Багряный октябрь</p>
+                                        <p class="text-[11px] sm:text-xs text-stone-200 font-light leading-relaxed">Осенний парк и тёплая палитра листвы превращают этот кадр в сцену из атмосферного кино.</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Нижняя плашка внутри портрета -->
+                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white z-10">
+                                    <div>
+                                        <p class="font-serif italic text-xl leading-tight">Вероника</p>
+                                        <p class="text-xs text-amber-200/85 font-light">Осенний парк • Золотой час</p>
+                                    </div>
+                                    <button onclick="triggerLeafShower()" title="Запустить листопад" class="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center hover:bg-white/30 active:scale-90 transition-all cursor-pointer text-amber-200">
+                                        <svg class="w-5 h-5"><use href="#icon-leaf"></use></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Декоративный плавающий тег -->
+                        <div class="hidden sm:flex absolute -bottom-5 -left-5 glass-card px-4 py-3 rounded-2xl items-center gap-3 animate-float z-20">
+                            <div class="w-9 h-9 rounded-xl bg-autumn-terracotta/15 dark:bg-autumn-gold/15 text-autumn-terracotta dark:text-autumn-gold flex items-center justify-center">
+                                <svg class="w-5 h-5"><use href="#icon-sparkle"></use></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-stone-900 dark:text-stone-100">Эстетика контрастов</p>
+                                <p class="text-[11px] text-stone-500 dark:text-stone-400">Нажимай на точки на портрете</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. КАРТОЧКИ АТМОСФЕРЫ С ПЛАВНЫМ ПОЯВЛЕНИЕМ ПРИ СКРОЛЛЕ (INTERSECTION OBSERVER) -->
+        <section id="vibe" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal-on-scroll">
+                <span class="text-xs font-semibold uppercase tracking-widest text-autumn-terracotta dark:text-autumn-gold">Три грани очарования</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-stone-900 dark:text-stone-50">
+                    Её неповторимый вайб
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Карточка 1: Осенняя эстетика -->
+                <article class="reveal-on-scroll glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:-translate-y-1.5" style="transition-delay: 80ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-autumn-terracotta/20 to-autumn-amber/25 text-autumn-terracotta dark:text-autumn-gold flex items-center justify-center">
+                            <svg class="w-6 h-6"><use href="#icon-leaf"></use></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-stone-100">
+                            Осенняя эстетика
+                        </h3>
+                        <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed font-light">
+                            Тёплые оттенки янтаря, багряные кусты вдоль мощёных дорожек и тихий шелест листвы создают идеальный фон для её естественной красоты.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-200/60 dark:border-stone-700/50 flex items-center justify-between text-xs text-autumn-terracotta dark:text-autumn-gold font-medium">
+                        <span>Тепло октября</span>
+                        <span>01</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 2: Безупречный стиль -->
+                <article class="reveal-on-scroll glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:-translate-y-1.5" style="transition-delay: 180ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-stone-800/15 to-stone-600/15 dark:from-amber-200/15 dark:to-stone-400/10 text-stone-800 dark:text-amber-200 flex items-center justify-center">
+                            <svg class="w-6 h-6"><use href="#icon-bouquet"></use></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-stone-100">
+                            Безупречный стиль
+                        </h3>
+                        <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed font-light">
+                            Лаконичный total-black образ, утончённый силуэт и уверенная лёгкость в каждом движении. Тот случай, когда минимализм выглядит роскошно.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-200/60 dark:border-stone-700/50 flex items-center justify-between text-xs text-autumn-terracotta dark:text-autumn-gold font-medium">
+                        <span>Грация и вкус</span>
+                        <span>02</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 3: Особая атмосфера -->
+                <article class="reveal-on-scroll glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:-translate-y-1.5" style="transition-delay: 280ms;">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-autumn-crimson/20 to-autumn-gold/25 text-autumn-crimson dark:text-autumn-gold flex items-center justify-center">
+                            <svg class="w-6 h-6"><use href="#icon-sparkle"></use></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-stone-900 dark:text-stone-100">
+                            Особая атмосфера
+                        </h3>
+                        <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed font-light">
+                            Мягкий взгляд, загадочная полуулыбка и внутреннее спокойствие, которое притягивает и заставляет запомнить этот кадр надолго.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-200/60 dark:border-stone-700/50 flex items-center justify-between text-xs text-autumn-terracotta dark:text-autumn-gold font-medium">
+                        <span>Магия момента</span>
+                        <span>03</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- МИНИ-ИГРА «СОБЕРИ ОСЕННИЙ БУКЕТ» -->
+        <section id="bouquet-game" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 reveal-on-scroll">
+            <div class="glass-card rounded-[2.25rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-autumn-amber/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-autumn-terracotta/15 blur-3xl pointer-events-none"></div>
+
+                <!-- Заголовок и шкала прогресса -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 relative z-10">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-autumn-terracotta dark:text-autumn-gold">
+                            Интерактивная мини-игра
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-stone-900 dark:text-stone-50">
+                            Собери осенний букет для Вероники
+                        </h2>
+                        <p class="text-sm text-stone-600 dark:text-stone-300 font-light">
+                            Ловите падающие листья на экране, нажимайте на осенние элементы ниже или добавляйте их по очереди, чтобы собрать композицию из 8 уникальных акцентов.
+                        </p>
+                    </div>
+
+                    <div class="w-full md:w-64 shrink-0 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-medium">
+                            <span class="text-stone-600 dark:text-stone-300">Собрано элементов</span>
+                            <span id="bouquet-progress-text" class="font-semibold text-autumn-terracotta dark:text-autumn-gold">0 / 8</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-stone-200/80 dark:bg-stone-800 overflow-hidden">
+                            <div id="bouquet-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-autumn-terracotta via-autumn-amber to-autumn-gold transition-all duration-500 ease-out"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Основное поле игры: SVG-композиция букета + карточки элементов и подписи -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Левая колонка: Визуальный осенний букет -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div id="bouquet-visual-box" class="w-full max-w-[330px] aspect-square rounded-[2rem] bg-white/60 dark:bg-stone-900/65 border border-autumn-terracotta/20 dark:border-autumn-gold/20 p-4 flex items-center justify-center relative shadow-inner">
+                            <svg id="autumn-bouquet-svg" viewBox="0 0 320 320" class="w-full h-full overflow-visible" role="img" aria-label="Собираемый осенний букет">
+                                <!-- Мягкое свечение за букетом -->
+                                <circle cx="160" cy="145" r="105" fill="url(#bouquetAuraGrad)" opacity="0.55"></circle>
+                                <defs>
+                                    <radialGradient id="bouquetAuraGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#E5A93B" stop-opacity="0.35"></stop>
+                                        <stop offset="100%" stop-color="#C85A32" stop-opacity="0"></stop>
+                                    </radialGradient>
+                                    <linearGradient id="kraftWrapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#D7B48A"></stop>
+                                        <stop offset="100%" stop-color="#B08456"></stop>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Слой динамически добавляемых элементов букета -->
+                                <g id="bouquet-layers"></g>
+
+                                <!-- Крафтовая упаковка букета и лента (всегда видны как основа) -->
+                                <g id="bouquet-wrap">
+                                    <!-- Стебли внизу -->
+                                    <path d="M142 185 L128 265" stroke="#5C4028" stroke-width="3" stroke-linecap="round"></path>
+                                    <path d="M154 185 L148 268" stroke="#6E4C2E" stroke-width="3" stroke-linecap="round"></path>
+                                    <path d="M166 185 L172 268" stroke="#6E4C2E" stroke-width="3" stroke-linecap="round"></path>
+                                    <path d="M178 185 L192 265" stroke="#5C4028" stroke-width="3" stroke-linecap="round"></path>
+
+                                    <!-- Задний конус упаковки -->
+                                    <polygon points="105,172 215,172 182,252 138,252" fill="#9E7347" opacity="0.65"></polygon>
+                                    <!-- Передний конус крафта -->
+                                    <polygon points="112,178 208,178 178,255 142,255" fill="url(#kraftWrapGrad)" stroke="#8A6138" stroke-width="1.5" stroke-linejoin="round"></polygon>
+                                    <!-- Отворот упаковки -->
+                                    <path d="M108 176 Q160 198 212 176 L205 190 Q160 210 115 190 Z" fill="#E4C69E" stroke="#9E7347" stroke-width="1.2"></path>
+                                    <!-- Атласная лента и бант -->
+                                    <path d="M138 228 Q160 237 182 228" fill="none" stroke="#9E2A2B" stroke-width="6" stroke-linecap="round"></path>
+                                    <path d="M160 232 L147 248 M160 232 L173 248" stroke="#9E2A2B" stroke-width="3.5" stroke-linecap="round"></path>
+                                    <circle cx="160" cy="232" r="5" fill="#C85A32"></circle>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Баннер праздничного финала при сборе всех 8 элементов -->
+                        <div id="bouquet-complete-banner" class="hidden mt-4 w-full max-w-[330px] rounded-2xl p-4 bg-gradient-to-r from-autumn-terracotta/15 via-autumn-amber/20 to-autumn-gold/20 border border-autumn-gold/45 text-center compliment-animate">
+                            <p class="font-serif italic text-xl font-semibold text-autumn-terracotta dark:text-autumn-gold">
+                                Осенний букет собран!
+                            </p>
+                            <p class="text-xs text-stone-700 dark:text-stone-200 mt-1 font-light">
+                                Все 8 элементов на месте — тёплая композиция готова согревать взгляд Вероники.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Кнопки управления, сетка из 8 элементов и эстетичные подписи -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Кнопки быстрого добавления и сброса -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="add-next-bouquet-btn" onclick="addNextBouquetItem()" class="min-h-[46px] px-6 py-3 rounded-full bg-gradient-to-r from-autumn-terracotta via-autumn-crimson to-autumn-amber text-white font-medium text-sm shadow-lg shadow-autumn-terracotta/20 hover:opacity-95 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                <svg class="w-4 h-4"><use href="#icon-bouquet"></use></svg>
+                                <span>Добавить элемент в букет</span>
+                            </button>
+
+                            <button type="button" onclick="resetBouquetGame()" class="min-h-[46px] px-5 py-3 rounded-full glass-card text-stone-800 dark:text-stone-200 font-medium text-sm hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer">
+                                <svg class="w-4 h-4 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-refresh"></use></svg>
+                                <span>Собрать заново</span>
+                            </button>
+                        </div>
+
+                        <!-- 8 интерактивных элементов букета -->
+                        <div id="bouquet-items-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+
+                        <!-- Лента эстетичных подписей собранных элементов -->
+                        <div class="rounded-2xl bg-white/65 dark:bg-stone-900/65 border border-autumn-terracotta/20 dark:border-autumn-gold/20 p-4 sm:p-5 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+                                <span class="font-medium uppercase tracking-wider text-autumn-terracotta dark:text-autumn-gold">Подписи к элементам</span>
+                                <span id="bouquet-latest-note" class="italic">Нажмите на элемент, чтобы добавить его</span>
+                            </div>
+                            <ul id="bouquet-captions-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs sm:text-sm text-stone-700 dark:text-stone-200 font-light">
+                                <li id="bouquet-empty-caption" class="text-stone-400 dark:text-stone-500 italic">
+                                    Пока букет пуст — поймайте лист на экране или выберите любой элемент выше.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. УЛУЧШЕННЫЙ ГЕНЕРАТОР КОМПЛИМЕНТОВ ДЛЯ ВЕРОНИКИ -->
+        <section id="compliments" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 reveal-on-scroll">
+            <div class="glass-card rounded-[2.25rem] p-6 sm:p-11 relative overflow-hidden text-center">
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-autumn-gold/15 blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-xl mx-auto space-y-3 mb-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-autumn-terracotta/10 dark:bg-autumn-gold/15 text-xs font-medium text-autumn-terracotta dark:text-autumn-gold">
+                        <span>Наблюдение</span>
+                        <span id="compliment-counter">1 / 8</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-stone-50">
+                        Комплименты для Вероники
+                    </h2>
+                    <p class="text-sm text-stone-600 dark:text-stone-300 font-light">
+                        Нажмите на кнопку, чтобы открыть новое искреннее наблюдение.
+                    </p>
+                </div>
+
+                <!-- Карточка с текущим комплиментом -->
+                <div class="min-h-[145px] rounded-2xl bg-white/70 dark:bg-stone-900/70 border border-autumn-terracotta/20 dark:border-autumn-gold/20 p-6 sm:p-8 flex flex-col items-center justify-center mb-8 shadow-inner">
+                    <p id="compliment-text" class="font-serif italic text-2xl sm:text-3xl text-stone-800 dark:text-amber-100 leading-snug compliment-animate">
+                        «Вероника, в тебе удивительным образом сочетаются осенняя нежность и яркая, притягательная харизма.»
+                    </p>
+                </div>
+
+                <!-- Кнопки управления комплиментами -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="nextCompliment()" class="w-full sm:w-auto min-h-[48px] px-8 py-4 rounded-full bg-stone-900 dark:bg-gradient-to-r dark:from-autumn-terracotta dark:to-autumn-amber text-white font-medium text-sm shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                        <span>Следующий комплимент</span>
+                        <svg class="w-4 h-4"><use href="#icon-sparkle"></use></svg>
+                    </button>
+                    <button onclick="copyCurrentCompliment()" class="w-full sm:w-auto min-h-[48px] px-6 py-4 rounded-full glass-card text-stone-800 dark:text-stone-200 font-medium text-sm hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Скопировать</span>
+                        <svg class="w-4 h-4 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-copy"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ИНТЕРАКТИВНЫЙ КОНВЕРТ С ЭФФЕКТОМ ПЕЧАТИ ТЕКСТА И СЧЁТЧИКОМ ТЕПЛА -->
+        <section id="note" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 reveal-on-scroll">
+            <div class="glass-card rounded-[2.25rem] p-6 sm:p-11 text-center relative overflow-hidden" id="note-card-container">
+                <div class="max-w-xl mx-auto space-y-3 mb-6">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-autumn-terracotta dark:text-autumn-gold">Маленький сюрприз</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-stone-50">
+                        Личное послание
+                    </h2>
+                </div>
+
+                <!-- Закрытый конверт / Кнопка открытия -->
+                <div id="envelope-closed" class="py-6 flex flex-col items-center justify-center space-y-4">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-autumn-terracotta/20 to-autumn-gold/25 text-autumn-terracotta dark:text-autumn-gold flex items-center justify-center animate-float">
+                        <svg class="w-9 h-9"><use href="#icon-mail"></use></svg>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-stone-300 max-w-md font-light">
+                        Здесь спрятано несколько тёплых строк специально для Вероники.
+                    </p>
+                    <button onclick="openPersonalNote()" class="min-h-[48px] px-7 py-3.5 rounded-full bg-gradient-to-r from-autumn-terracotta to-autumn-amber text-white font-medium text-sm shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer">
+                        <span>Открыть послание</span>
+                        <svg class="w-4 h-4"><use href="#icon-leaf"></use></svg>
+                    </button>
+                </div>
+
+                <!-- Открытое письмо с эффектом печатной машинки (скрыто до нажатия) -->
+                <div id="envelope-opened" class="hidden space-y-6 compliment-animate">
+                    <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-autumn-sand/55 dark:bg-stone-900/75 border border-autumn-terracotta/25 dark:border-autumn-gold/25 text-left space-y-4">
+                        <p class="font-serif italic text-2xl text-autumn-terracotta dark:text-autumn-gold">
+                            Дорогая Вероника,
+                        </p>
+                        <p id="typed-letter-body" class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed font-light min-h-[96px] typing-cursor"></p>
+                        <p id="typed-letter-signature" class="opacity-0 transition-opacity duration-700 text-stone-500 dark:text-stone-400 pt-2 text-right font-serif italic text-base inline-flex items-center justify-end gap-1.5 w-full">
+                            <span>С теплом и восхищением</span>
+                            <svg class="w-4 h-4 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-maple"></use></svg>
+                        </p>
+                    </div>
+
+                    <!-- Интерактивный счётчик отправки листьев и сердечек -->
+                    <div class="pt-2 flex flex-col items-center gap-3 relative" id="reaction-zone">
+                        <button onclick="sendFloatingReaction(event)" class="min-h-[48px] px-7 py-3.5 rounded-full bg-gradient-to-r from-autumn-crimson via-autumn-terracotta to-autumn-amber text-white font-medium text-sm shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer">
+                            <svg class="w-5 h-5"><use href="#icon-heart"></use></svg>
+                            <span>Подарить тепло и осенний лист</span>
+                            <span id="warmth-counter" class="ml-1 px-2.5 py-0.5 text-xs rounded-full bg-black/25 font-semibold">142</span>
+                        </button>
+                        <span class="text-xs text-stone-500 dark:text-stone-400">Нажимайте, чтобы отправить порцию осеннего тепла</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="relative z-10 border-t border-stone-200/70 dark:border-stone-800/80 py-8 text-center text-xs text-stone-500 dark:text-stone-400">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-serif text-base text-stone-700 dark:text-stone-300 inline-flex items-center gap-1.5">
+                <span>Вероника</span>
+                <svg class="w-3.5 h-3.5 text-autumn-terracotta dark:text-autumn-gold"><use href="#icon-sparkle"></use></svg>
+                <span>Осенняя эстетика</span>
+            </p>
+            <p>Создано специально для Вероники • 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. ЗАПАСНОЙ МЕХАНИЗМ ДЛЯ ИЗОБРАЖЕНИЯ ---
+        function handleImageFallback(imgElement) {
+            imgElement.onerror = null;
+            imgElement.src = 'https://placehold.co/800x1000/1C1917/E5A93B?text=Вероника';
+        }
+
+        // --- 2. КИНЕМАТОГРАФИЧНЫЙ ПРЕЛОАДЕР ---
+        window.addEventListener('load', () => {
+            animateLeaves();
+            setTimeout(() => {
+                const preloader = document.getElementById('cinematic-preloader');
+                if (preloader) preloader.classList.add('loaded');
+            }, 950);
+        });
+
+        // --- 3. ИНТЕРАКТИВНЫЕ ТОЧКИ-МАРКЕРЫ НА ФОТО ---
+        let activeHotspotId = null;
+
+        function toggleHotspot(id, event) {
+            event.stopPropagation();
+            playSoftChime(659.25, 0.45);
+
+            const targetPopover = document.getElementById(`hotspot-card-${id}`);
+            const allPopovers = document.querySelectorAll('.hotspot-popover');
+
+            allPopovers.forEach(pop => {
+                if (pop !== targetPopover) {
+                    pop.classList.add('hidden');
+                }
+            });
+
+            if (targetPopover.classList.contains('hidden')) {
+                targetPopover.classList.remove('hidden');
+                targetPopover.classList.add('compliment-animate');
+                activeHotspotId = id;
+            } else {
+                targetPopover.classList.add('hidden');
+                activeHotspotId = null;
+            }
+        }
+
+        // Закрытие маркеров при клике вне фото
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.hotspot-container')) {
+                document.querySelectorAll('.hotspot-popover').forEach(pop => pop.classList.add('hidden'));
+                activeHotspotId = null;
+            }
+        });
+
+        // --- 4. WEB AUDIO API: ГЕНЕРАТИВНЫЙ НЕОКЛАССИЧЕСКИЙ ЭМБИЕНТ-ПЛЕЕР И ЗВУКОВЫЕ ОТКЛИКИ ---
+        let audioCtx = null;
+        let isAmbientPlaying = false;
+        let ambientTimer = null;
+        let chordStep = 0;
+
+        // Мягкие осенние неоклассические аккорды (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+        const autumnChords = [
+            [174.61, 220.00, 261.63, 329.63, 523.25], // Fmaj7
+            [164.81, 196.00, 246.94, 293.66, 493.88], // Em7
+            [146.83, 174.61, 220.00, 261.63, 440.00], // Dm7
+            [130.81, 196.00, 246.94, 329.63, 392.00]  // Cmaj7
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Разблокировка Web Audio API при первом касании на iPhone/Android
+        document.addEventListener('touchstart', () => {
+            ensureAudioContext();
+        }, { once: true, passive: true });
+
+        function playSoftChime(freq = 523.25, duration = 0.6) {
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.015, audioCtx.currentTime + duration);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playAmbientChordStep() {
+            if (!isAmbientPlaying) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const chord = autumnChords[chordStep % autumnChords.length];
+            chordStep++;
+
+            chord.forEach((freq, idx) => {
+                setTimeout(() => {
+                    if (!isAmbientPlaying || !audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const filter = audioCtx.createBiquadFilter();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = idx === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(750, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(idx === 4 ? 0.022 : 0.016, now + 0.8);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 3.7);
+                }, idx * 240);
+            });
+        }
+
+        const ambientToggleBtn = document.getElementById('ambient-toggle');
+        const ambientIcon = document.getElementById('ambient-icon');
+        const ambientLabel = document.getElementById('ambient-label');
+        const waveVisualizer = document.getElementById('wave-visualizer');
+
+        ambientToggleBtn.addEventListener('click', () => {
+            isAmbientPlaying = !isAmbientPlaying;
+            if (isAmbientPlaying) {
+                ensureAudioContext();
+                ambientIcon.innerHTML = '<svg class="w-4 h-4"><use href="#icon-pause"></use></svg>';
+                ambientLabel.textContent = 'Пауза';
+                waveVisualizer.classList.add('music-playing');
+                playAmbientChordStep();
+                ambientTimer = setInterval(playAmbientChordStep, 3400);
+                showToast('Осенняя неоклассика включена', 'music');
+            } else {
+                ambientIcon.innerHTML = '<svg class="w-4 h-4"><use href="#icon-music"></use></svg>';
+                ambientLabel.textContent = 'Мелодия';
+                waveVisualizer.classList.remove('music-playing');
+                clearInterval(ambientTimer);
+                showToast('Мелодия на паузе', 'pause');
+            }
+        });
+
+        // --- 5. ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ: ДНЕВНОЙ СВЕТ / ВЕЧЕРНИЙ ГОРОД ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+        const bodyEl = document.body;
+        const htmlEl = document.documentElement;
+        let isDarkMode = false;
+
+        themeToggleBtn.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            playSoftChime(isDarkMode ? 440 : 587.33, 0.5);
+
+            if (isDarkMode) {
+                htmlEl.classList.add('dark');
+                bodyEl.classList.remove('light');
+                bodyEl.classList.add('dark');
+                themeIcon.innerHTML = '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]"><use href="#icon-moon"></use></svg>';
+                themeLabel.textContent = 'Вечерний город';
+                if (metaThemeColor) metaThemeColor.setAttribute('content', '#12100E');
+                showToast('Режим «Вечерний город»', 'moon');
+            } else {
+                htmlEl.classList.remove('dark');
+                bodyEl.classList.remove('dark');
+                bodyEl.classList.add('light');
+                themeIcon.innerHTML = '<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]"><use href="#icon-sun"></use></svg>';
+                themeLabel.textContent = 'Дневной свет';
+                if (metaThemeColor) metaThemeColor.setAttribute('content', '#FAF6F0');
+                showToast('Режим «Дневной свет»', 'sun');
+            }
+        });
+
+        // --- 6. 3D TILT ЭФФЕКТ ПОРТРЕТНОЙ КАРТОЧКИ НА ДЕСКТОПЕ ---
+        const portraitWrapper = document.getElementById('portrait-wrapper');
+        const portraitCard = document.getElementById('portrait-card');
+
+        if (portraitWrapper && portraitCard) {
+            portraitWrapper.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = portraitWrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            portraitWrapper.addEventListener('mouseleave', () => {
+                portraitCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        // --- МИНИ-ИГРА «СОБЕРИ ОСЕННИЙ БУКЕТ» (8 УНИКАЛЬНЫХ ЭЛЕМЕНТОВ) ---
+        const bouquetElements = [
+            {
+                id: 'maple-crimson',
+                name: 'Багряный клён',
+                caption: 'Багряный клён — для ярких эмоций и тёплых встреч в октябре.',
+                icon: 'icon-maple',
+                color: '#B83227',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M156 184 L108 106" stroke="#6E3B23" stroke-width="2.6" stroke-linecap="round"></path>
+                        <path d="M108 106 L92 104 L98 94 L83 84 L96 79 L93 65 L108 75 L118 62 L121 77 L135 76 L125 90 L132 98 L116 100 Z" fill="#B83227" stroke="#7D1D15" stroke-width="1.2"></path>
+                    </g>
+                `
+            },
+            {
+                id: 'rowan-berry',
+                name: 'Ветка рябины',
+                caption: 'Ветка рябины — символ уютного дома и янтарной осенней щедрости.',
+                icon: 'icon-bouquet',
+                color: '#C84326',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M162 184 Q198 135 218 92" stroke="#5A3A28" stroke-width="2.6" fill="none" stroke-linecap="round"></path>
+                        <circle cx="214" cy="90" r="5" fill="#C84326"></circle>
+                        <circle cx="223" cy="95" r="5" fill="#D94E28"></circle>
+                        <circle cx="216" cy="100" r="5" fill="#A82E18"></circle>
+                        <circle cx="207" cy="97" r="4.8" fill="#D94E28"></circle>
+                        <circle cx="226" cy="87" r="4.5" fill="#B8351D"></circle>
+                        <ellipse cx="201" cy="112" rx="9" ry="4" transform="rotate(-35 201 112)" fill="#8C5A2B"></ellipse>
+                    </g>
+                `
+            },
+            {
+                id: 'golden-wheat',
+                name: 'Золотой колос',
+                caption: 'Золотой колос — для гармонии, достатка и солнечного света в душе.',
+                icon: 'icon-sparkle',
+                color: '#E5A93B',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M150 185 Q134 125 130 66" stroke="#C68B2C" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+                        <ellipse cx="126" cy="104" rx="5" ry="9" transform="rotate(-25 126 104)" fill="#E5A93B"></ellipse>
+                        <ellipse cx="135" cy="98" rx="5" ry="9" transform="rotate(22 135 98)" fill="#F0BC4E"></ellipse>
+                        <ellipse cx="126" cy="88" rx="5" ry="9" transform="rotate(-25 126 88)" fill="#E5A93B"></ellipse>
+                        <ellipse cx="134" cy="82" rx="5" ry="9" transform="rotate(22 134 82)" fill="#F0BC4E"></ellipse>
+                        <ellipse cx="128" cy="72" rx="4.5" ry="8" transform="rotate(-15 128 72)" fill="#E5A93B"></ellipse>
+                    </g>
+                `
+            },
+            {
+                id: 'dried-ruscus',
+                name: 'Сухоцвет рускус',
+                caption: 'Сухоцвет рускус — утончённая текстура и спокойная природная грация.',
+                icon: 'icon-leaf',
+                color: '#9C7A54',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M158 184 Q126 142 84 128" stroke="#7A5C3B" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+                        <ellipse cx="106" cy="134" rx="9" ry="4.5" transform="rotate(-14 106 134)" fill="#B59168"></ellipse>
+                        <ellipse cx="93" cy="130" rx="8" ry="4" transform="rotate(-18 93 130)" fill="#9C7A54"></ellipse>
+                        <path d="M164 184 Q196 142 234 126" stroke="#7A5C3B" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+                        <ellipse cx="212" cy="134" rx="9" ry="4.5" transform="rotate(14 212 134)" fill="#B59168"></ellipse>
+                        <ellipse cx="225" cy="129" rx="8" ry="4" transform="rotate(18 225 129)" fill="#9C7A54"></ellipse>
+                    </g>
+                `
+            },
+            {
+                id: 'amber-dahlia',
+                name: 'Янтарный георгин',
+                caption: 'Янтарный георгин — тёплый акцент в центре композиции, как золотой час.',
+                icon: 'icon-sun',
+                color: '#D9822B',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M160 185 L160 122" stroke="#5C6B3C" stroke-width="3" stroke-linecap="round"></path>
+                        <g transform="translate(160, 118)">
+                            <ellipse cx="0" cy="-16" rx="7" ry="13" fill="#D9822B"></ellipse>
+                            <ellipse cx="0" cy="16" rx="7" ry="13" fill="#C85A32"></ellipse>
+                            <ellipse cx="-16" cy="0" rx="13" ry="7" fill="#D9822B"></ellipse>
+                            <ellipse cx="16" cy="0" rx="13" ry="7" fill="#C85A32"></ellipse>
+                            <ellipse cx="-11" cy="-11" rx="7" ry="12" transform="rotate(-45 -11 -11)" fill="#E5A93B"></ellipse>
+                            <ellipse cx="11" cy="-11" rx="7" ry="12" transform="rotate(45 11 -11)" fill="#E5A93B"></ellipse>
+                            <ellipse cx="-11" cy="11" rx="7" ry="12" transform="rotate(45 -11 11)" fill="#D9822B"></ellipse>
+                            <ellipse cx="11" cy="11" rx="7" ry="12" transform="rotate(-45 11 11)" fill="#D9822B"></ellipse>
+                            <circle cx="0" cy="0" r="8" fill="#F2B84B"></circle>
+                        </g>
+                    </g>
+                `
+            },
+            {
+                id: 'velvet-eucalyptus',
+                name: 'Пряный эвкалипт',
+                caption: 'Пряный эвкалипт — свежесть осеннего ветра и благородный оттенок.',
+                icon: 'icon-leaf',
+                color: '#5D7A62',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M155 184 Q142 140 152 84" stroke="#536B57" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+                        <ellipse cx="144" cy="128" rx="9" ry="5" transform="rotate(-35 144 128)" fill="#6E8E73"></ellipse>
+                        <ellipse cx="155" cy="116" rx="9" ry="5" transform="rotate(30 155 116)" fill="#5D7A62"></ellipse>
+                        <ellipse cx="147" cy="102" rx="8" ry="4.5" transform="rotate(-30 147 102)" fill="#78997D"></ellipse>
+                        <ellipse cx="154" cy="90" rx="7.5" ry="4" transform="rotate(25 154 90)" fill="#6E8E73"></ellipse>
+                    </g>
+                `
+            },
+            {
+                id: 'terracotta-rose',
+                name: 'Терракотовая роза',
+                caption: 'Терракотовая роза — символ глубокого восхищения и утончённого вкуса.',
+                icon: 'icon-heart',
+                color: '#C85A32',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M165 185 Q176 150 186 128" stroke="#556B3B" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+                        <g transform="translate(188, 124)">
+                            <circle cx="0" cy="0" r="16" fill="#C85A32"></circle>
+                            <path d="M-12 -4 Q0 -16 12 -4 Q10 10 0 13 Q-10 10 -12 -4 Z" fill="#D96B43"></path>
+                            <path d="M-7 -2 Q0 -10 7 -2 Q5 7 0 8 Q-5 7 -7 -2 Z" fill="#E6825C"></path>
+                        </g>
+                    </g>
+                `
+            },
+            {
+                id: 'gold-ribbon-spark',
+                name: 'Золотая искра',
+                caption: 'Золотая искра — финальный штрих, который делает образ Вероники незабываемым.',
+                icon: 'icon-sparkle',
+                color: '#E5A93B',
+                svgMarkup: `
+                    <g class="bouquet-item-enter">
+                        <path d="M160 66 L163 75 L172 78 L163 81 L160 90 L157 81 L148 78 L157 75 Z" fill="#E5A93B"></path>
+                        <path d="M104 148 L106 153 L111 155 L106 157 L104 162 L102 157 L97 155 L102 153 Z" fill="#F2B84B"></path>
+                        <path d="M218 144 L220 149 L225 151 L220 153 L218 158 L216 153 L211 151 L216 149 Z" fill="#E5A93B"></path>
+                    </g>
+                `
+            }
+        ];
+
+        const collectedBouquetIds = new Set();
+        const bouquetLayersEl = document.getElementById('bouquet-layers');
+        const bouquetGridEl = document.getElementById('bouquet-items-grid');
+        const bouquetCaptionsListEl = document.getElementById('bouquet-captions-list');
+        const bouquetProgressTextEl = document.getElementById('bouquet-progress-text');
+        const bouquetProgressBarEl = document.getElementById('bouquet-progress-bar');
+        const bouquetLatestNoteEl = document.getElementById('bouquet-latest-note');
+        const bouquetCompleteBannerEl = document.getElementById('bouquet-complete-banner');
+        const bouquetVisualBoxEl = document.getElementById('bouquet-visual-box');
+        const addNextBouquetBtnEl = document.getElementById('add-next-bouquet-btn');
+
+        function renderBouquetGrid() {
+            bouquetGridEl.innerHTML = '';
+            bouquetElements.forEach((item, index) => {
+                const isCollected = collectedBouquetIds.has(item.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `bouquet-btn-${item.id}`;
+                btn.onclick = () => addBouquetItemById(item.id);
+                btn.className = `min-h-[68px] p-2.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
+                    isCollected
+                        ? 'bg-autumn-terracotta/15 dark:bg-autumn-gold/20 border-autumn-terracotta/50 dark:border-autumn-gold/50 text-stone-900 dark:text-amber-50 shadow-sm'
+                        : 'bg-white/60 dark:bg-stone-900/60 border-stone-200/80 dark:border-stone-700/70 text-stone-700 dark:text-stone-300 hover:border-autumn-terracotta/40 dark:hover:border-autumn-gold/40'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-7 h-7 rounded-xl flex items-center justify-center" style="background-color: ${item.color}22; color: ${item.color};">
+                            <svg class="w-4 h-4"><use href="#${item.icon}"></use></svg>
+                        </span>
+                        <span class="text-[11px] font-medium ${isCollected ? 'text-autumn-terracotta dark:text-autumn-gold' : 'text-stone-400'}">
+                            ${isCollected ? '<svg class="w-4 h-4 inline"><use href="#icon-check"></use></svg>' : `0${index + 1}`}
+                        </span>
+                    </div>
+                    <span class="text-xs font-medium leading-tight">${item.name}</span>
+                `;
+                bouquetGridEl.appendChild(btn);
+            });
+        }
+
+        function updateBouquetUI(latestItem = null) {
+            const count = collectedBouquetIds.size;
+            const total = bouquetElements.length;
+            bouquetProgressTextEl.textContent = `${count} / ${total}`;
+            bouquetProgressBarEl.style.width = `${(count / total) * 100}%`;
+
+            if (latestItem) {
+                bouquetLatestNoteEl.textContent = `Добавлено: ${latestItem.name}`;
+            } else if (count === 0) {
+                bouquetLatestNoteEl.textContent = 'Нажмите на элемент, чтобы добавить его';
+            }
+
+            if (count >= total) {
+                bouquetCompleteBannerEl.classList.remove('hidden');
+                bouquetVisualBoxEl.classList.add('bouquet-complete-aura');
+                addNextBouquetBtnEl.innerHTML = '<svg class="w-4 h-4"><use href="#icon-check"></use></svg><span>Букет полностью собран</span>';
+            } else {
+                bouquetCompleteBannerEl.classList.add('hidden');
+                bouquetVisualBoxEl.classList.remove('bouquet-complete-aura');
+                addNextBouquetBtnEl.innerHTML = '<svg class="w-4 h-4"><use href="#icon-bouquet"></use></svg><span>Добавить элемент в букет</span>';
+            }
+
+            renderBouquetGrid();
+        }
+
+        function addBouquetItemById(itemId, fromLeafCatch = false) {
+            if (collectedBouquetIds.has(itemId)) {
+                return false;
+            }
+            const item = bouquetElements.find(el => el.id === itemId);
+            if (!item) return false;
+
+            collectedBouquetIds.add(item.id);
+
+            // Добавляем векторный слой в SVG-букет
+            const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            wrapper.innerHTML = item.svgMarkup;
+            bouquetLayersEl.appendChild(wrapper.firstElementChild);
+
+            // Убираем заглушку пустого букета и добавляем эстетичную подпись
+            const emptyLi = document.getElementById('bouquet-empty-caption');
+            if (emptyLi) emptyLi.remove();
+
+            const li = document.createElement('li');
+            li.className = 'compliment-animate flex items-start gap-2';
+            li.innerHTML = `
+                <span class="mt-0.5 shrink-0" style="color: ${item.color};">
+                    <svg class="w-4 h-4"><use href="#${item.icon}"></use></svg>
+                </span>
+                <span><strong class="font-medium text-stone-900 dark:text-stone-100">${item.name}:</strong> ${item.caption}</span>
+            `;
+            bouquetCaptionsListEl.prepend(li);
+
+            updateBouquetUI(item);
+            playSoftChime(587.33 + collectedBouquetIds.size * 32, 0.5);
+
+            if (!fromLeafCatch) {
+                showToast(`В букете: ${item.name}`, item.icon);
+            }
+
+            if (collectedBouquetIds.size === bouquetElements.length) {
+                for (let i = 0; i < 20; i++) {
+                    leaves.push(new AutumnLeaf(true));
+                }
+                showToast('Осенний букет для Вероники полностью собран!', 'bouquet');
+            }
+
+            return true;
+        }
+
+        function addNextBouquetItem(fromLeafCatch = false) {
+            const nextItem = bouquetElements.find(item => !collectedBouquetIds.has(item.id));
+            if (nextItem) {
+                return addBouquetItemById(nextItem.id, fromLeafCatch);
+            }
+            if (!fromLeafCatch) {
+                showToast('Все 8 элементов уже в букете — нажмите «Собрать заново»', 'refresh');
+            }
+            return false;
+        }
+
+        function resetBouquetGame() {
+            collectedBouquetIds.clear();
+            bouquetLayersEl.innerHTML = '';
+            bouquetCaptionsListEl.innerHTML = `
+                <li id="bouquet-empty-caption" class="text-stone-400 dark:text-stone-500 italic">
+                    Пока букет пуст — поймайте лист на экране или выберите любой элемент выше.
+                </li>
+            `;
+            updateBouquetUI(null);
+            playSoftChime(440, 0.45);
+            showToast('Букет очищен — можно собрать заново', 'refresh');
+        }
+
+        renderBouquetGrid();
+
+        // --- 7. ИНТЕРАКТИВНЫЙ HTML5 CANVAS ЛИСТОПАД (ЛОВЛЯ ЛИСТЬЕВ СО СЧЁТЧИКОМ И ПОПОЛНЕНИЕМ БУКЕТА) ---
+        const canvas = document.getElementById('leaf-canvas');
+        const ctx = canvas.getContext('2d');
+        let leaves = [];
+        let caughtLeavesCount = 0;
+        const leafColors = ['#C85A32', '#D9822B', '#E5A93B', '#9E2A2B', '#B85D19'];
+        const miniLeafCompliments = [
+            "Ты прекрасна",
+            "Безупречный вкус",
+            "Осенняя магия",
+            "Утончённость и грация",
+            "Сияй ярче солнца",
+            "Неповторимый стиль"
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class AutumnLeaf {
+            constructor(burst = false) {
+                this.reset(burst);
+            }
+
+            reset(burst = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = burst ? -20 - Math.random() * 120 : -30 - Math.random() * canvas.height;
+                this.size = 9 + Math.random() * 9;
+                this.speedY = (burst ? 1.6 : 0.75) + Math.random() * 1.25;
+                this.speedX = (Math.random() - 0.5) * 1.1;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.035;
+                this.swayAmplitude = 0.5 + Math.random() * 1.2;
+                this.swayFrequency = 0.01 + Math.random() * 0.02;
+                this.phase = Math.random() * Math.PI * 2;
+                this.color = leafColors[Math.floor(Math.random() * leafColors.length)];
+                this.opacity = 0.72 + Math.random() * 0.28;
+                this.isBurst = burst;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.phase += this.swayFrequency;
+                this.x += this.speedX + Math.sin(this.phase) * this.swayAmplitude;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height + 30) {
+                    if (this.isBurst) return false;
+                    this.reset(false);
+                    this.y = -20;
+                }
+                return true;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size);
+                ctx.bezierCurveTo(this.size * 0.85, -this.size * 0.4, this.size * 0.85, this.size * 0.4, 0, this.size);
+                ctx.bezierCurveTo(-this.size * 0.85, this.size * 0.4, -this.size * 0.85, -this.size * 0.4, 0, -this.size);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 248, 230, 0.4)';
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size * 0.75);
+                ctx.lineTo(0, this.size * 0.85);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 18; i++) {
+            leaves.push(new AutumnLeaf(false));
+        }
+
+        function animateLeaves() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            leaves = leaves.filter(leaf => {
+                const alive = leaf.update();
+                if (alive) leaf.draw();
+                return alive;
+            });
+            requestAnimationFrame(animateLeaves);
+        }
+
+        function triggerLeafShower() {
+            playSoftChime(587.33, 0.7);
+            for (let i = 0; i < 26; i++) {
+                leaves.push(new AutumnLeaf(true));
+            }
+            showToast('Осенний листопад! Лови падающие листья в букет', 'maple');
+        }
+
+        // Отслеживаем клик/касание по экрану для ловли падающих листьев
+        function tryCatchLeafAt(clientX, clientY) {
+            const hitRadius = 38;
+            for (let i = leaves.length - 1; i >= 0; i--) {
+                const leaf = leaves[i];
+                const dx = leaf.x - clientX;
+                const dy = leaf.y - clientY;
+                if (Math.hypot(dx, dy) <= hitRadius) {
+                    caughtLeavesCount++;
+                    document.getElementById('caught-leaves-count').textContent = caughtLeavesCount;
+                    playSoftChime(783.99, 0.45);
+
+                    const addedToBouquet = addNextBouquetItem(true);
+                    const badgeLabel = addedToBouquet
+                        ? `+1 в букет: ${miniLeafCompliments[caughtLeavesCount % miniLeafCompliments.length]}`
+                        : miniLeafCompliments[caughtLeavesCount % miniLeafCompliments.length];
+
+                    const badge = document.createElement('div');
+                    badge.className = 'floating-reaction px-3.5 py-1.5 rounded-full bg-stone-900/90 dark:bg-amber-100/95 text-amber-100 dark:text-stone-900 text-xs font-medium shadow-xl border border-autumn-gold/40 whitespace-nowrap';
+                    badge.textContent = badgeLabel;
+                    badge.style.left = `${Math.min(Math.max(clientX - 75, 12), window.innerWidth - 190)}px`;
+                    badge.style.top = `${Math.max(clientY - 20, 60)}px`;
+                    document.body.appendChild(badge);
+                    setTimeout(() => badge.remove(), 1700);
+
+                    if (leaf.isBurst) {
+                        leaves.splice(i, 1);
+                    } else {
+                        leaf.reset(false);
+                        leaf.y = -25;
+                    }
+                    break;
+                }
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            tryCatchLeafAt(e.clientX, e.clientY);
+        });
+
+        // --- 8. ПЛАВНОЕ ПОЯВЛЕНИЕ КАРТОЧЕК ПРИ СКРОЛЛЕ (INTERSECTION OBSERVER) ---
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    scrollObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
+
+        // --- 9. УЛУЧШЕННЫЙ ГЕНЕРАТОР КОМПЛИМЕНТОВ ДЛЯ ВЕРОНИКИ ---
+        const complimentsList = [
+            "Вероника, в тебе удивительным образом сочетаются осенняя нежность и яркая, притягательная харизма.",
+            "Твой стиль — это искусство говорить о себе без лишних слов: лаконично, утончённо и безупречно.",
+            "На фоне золотой и багряной листвы ты выглядишь как главная героиня красивого европейского кино.",
+            "В твоём взгляде есть особое спокойствие и глубина, которые согревают лучше любого октябрьского солнца.",
+            "Умение превращать обычную прогулку по парку в эстетичный кадр — твой природный талант.",
+            "Ты невероятно гармонична: в каждом жесте чувствуется лёгкость, вкус и естественная грация.",
+            "Строгий чёрный силуэт и тёплый золотой свет — ты умеешь превращать контрасты в чистую поэзию.",
+            "Рядом с тобой даже самый обычный осенний день становится особенным воспоминанием."
+        ];
+        let currentComplimentIdx = 0;
+        const complimentTextEl = document.getElementById('compliment-text');
+        const complimentCounterEl = document.getElementById('compliment-counter');
+
+        function nextCompliment() {
+            currentComplimentIdx = (currentComplimentIdx + 1) % complimentsList.length;
+            const notes = [523.25, 587.33, 659.25, 783.99];
+            playSoftChime(notes[currentComplimentIdx % notes.length], 0.55);
+
+            complimentTextEl.classList.remove('compliment-animate');
+            void complimentTextEl.offsetWidth;
+            complimentTextEl.textContent = `«${complimentsList[currentComplimentIdx]}»`;
+            complimentTextEl.classList.add('compliment-animate');
+            complimentCounterEl.textContent = `${currentComplimentIdx + 1} / ${complimentsList.length}`;
+
+            for (let i = 0; i < 6; i++) {
+                leaves.push(new AutumnLeaf(true));
+            }
+        }
+
+        function copyCurrentCompliment() {
+            const textToCopy = complimentTextEl.textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                playSoftChime(659.25, 0.4);
+                showToast('Комплимент скопирован в буфер обмена', 'copy');
+            } catch (err) {
+                showToast('Не удалось скопировать текст', 'sparkle');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // --- 10. ИНТЕРАКТИВНЫЙ КОНВЕРТ С ЭФФЕКТОМ ПЕЧАТИ ТЕКСТА И СЧЁТЧИКОМ ТЕПЛА ---
+        let warmthCount = 142;
+        let isLetterOpened = false;
+        const fullLetterText = "Пусть эта осень станет для тебя временем самых красивых историй, уютных вечеров и вдохновения. Оставайся такой же светлой, утончённой и неповторимой — ведь даже самый пасмурный день рядом с тобой наполняется золотым теплом.";
+
+        function openPersonalNote() {
+            if (isLetterOpened) return;
+            isLetterOpened = true;
+            playSoftChime(659.25, 0.8);
+
+            document.getElementById('envelope-closed').classList.add('hidden');
+            document.getElementById('envelope-opened').classList.remove('hidden');
+
+            for (let i = 0; i < 16; i++) {
+                leaves.push(new AutumnLeaf(true));
+            }
+
+            const bodyTarget = document.getElementById('typed-letter-body');
+            const sigTarget = document.getElementById('typed-letter-signature');
+            let charIndex = 0;
+
+            const typeInterval = setInterval(() => {
+                if (charIndex < fullLetterText.length) {
+                    bodyTarget.textContent += fullLetterText.charAt(charIndex);
+                    charIndex++;
+                } else {
+                    clearInterval(typeInterval);
+                    bodyTarget.classList.remove('typing-cursor');
+                    sigTarget.classList.remove('opacity-0');
+                }
+            }, 24);
+        }
+
+        function sendFloatingReaction(e) {
+            warmthCount++;
+            document.getElementById('warmth-counter').textContent = warmthCount;
+            playSoftChime(783.99, 0.45);
+
+            const rect = e.currentTarget.getBoundingClientRect();
+            const reactionIcons = ['icon-heart', 'icon-maple', 'icon-leaf', 'icon-sparkle'];
+            const iconId = reactionIcons[Math.floor(Math.random() * reactionIcons.length)];
+
+            const badge = document.createElement('span');
+            badge.className = 'floating-reaction w-9 h-9 rounded-full bg-autumn-terracotta/90 text-white flex items-center justify-center shadow-lg';
+            badge.innerHTML = `<svg class="w-4 h-4"><use href="#${iconId}"></use></svg>`;
+
+            const offsetX = (Math.random() - 0.5) * 120;
+            badge.style.left = `${rect.left + rect.width / 2 + offsetX}px`;
+            badge.style.top = `${rect.top - 10}px`;
+
+            document.body.appendChild(badge);
+            setTimeout(() => badge.remove(), 1700);
+        }
+
+        // --- 11. ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (TOAST) ---
+        let toastTimer;
+        function showToast(message, iconName = 'icon-maple') {
+            const toast = document.getElementById('toast-notification');
+            const normalizedIcon = iconName.startsWith('icon-') ? iconName : `icon-${iconName}`;
+            const validIcons = new Set([
+                'icon-maple', 'icon-leaf', 'icon-sparkle', 'icon-mail',
+                'icon-heart', 'icon-sun', 'icon-moon', 'icon-music',
+                'icon-pause', 'icon-copy', 'icon-bouquet', 'icon-refresh', 'icon-check'
+            ]);
+            const resolvedIcon = validIcons.has(normalizedIcon) ? normalizedIcon : 'icon-maple';
+
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').innerHTML = `<svg class="w-4 h-4"><use href="#${resolvedIcon}"></use></svg>`;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
